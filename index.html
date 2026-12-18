@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NMEC Virtual Gallery · Egypt after dark</title>
+  <meta name="description" content="Explore Ancient, Coptic and Islamic Egypt in 3D and AR. A student virtual gallery inspired by the National Museum of Egyptian Civilization in Cairo.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="logo" href="index.html" aria-label="NMEC Virtual Gallery, home">NMEC <span>Virtual Gallery</span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="artifacts.html">Showroom</a>
+        <a href="xr-room.html">AR & VR room</a>
+        <a href="index.html#eras">Eras</a>
+        <a href="index.html#ar">AR guide</a>
+        <a href="index.html#visit">Visit</a>
+      </nav>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </header>
+  <nav class="menu" id="menu" aria-label="Mobile">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="artifacts.html">Showroom</a>
+    <a href="xr-room.html">AR & VR room</a>
+    <a href="index.html#eras">Eras</a>
+    <a href="index.html#ar">AR guide</a>
+    <a href="index.html#visit">Visit</a>
+  </nav>
+
+  <main id="main">
+
+    <section class="hero stage" aria-labelledby="hero-title">
+      <div class="stage__beam" aria-hidden="true"></div>
+      <div class="stage__pool" aria-hidden="true"></div>
+      <div class="wrap hero__copy">
+        <span class="eyebrow">National Museum of Egyptian Civilization</span>
+        <h1 class="display" id="hero-title">Egypt, <em>after dark.</em></h1>
+        <p class="lede">Five objects, three eras, one spotlight. Turn them in your hands, look closer at every detail, then place them in your own room with AR.</p>
+        <div class="btns">
+          <a class="btn btn--light" href="artifacts.html">Enter the showroom
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn" type="button" data-modal="ar-guide">How AR works</button>
+        </div>
+      </div>
+      <div class="hero__model">
+        <div class="float">
+          <model-viewer src="assets/models/sennedjem.glb" poster="assets/images/sennedjem.png" alt="3D model of the outer coffin of Sennedjem"
+            camera-controls disable-zoom data-sway="on" touch-action="pan-y"
+            camera-orbit="0deg 80deg 105%" exposure="1" environment-image="neutral" shadow-intensity="0" interaction-prompt="none"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"></model-viewer>
+        </div>
+        <div class="float__shadow" aria-hidden="true"></div>
+        <p class="hero__hint">Drag to turn the coffin of Sennedjem</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap">
+        <span class="eyebrow" id="about-title">About the museum</span>
+        <p class="statement" data-reveal style="margin-top: 22px">The NMEC tells the <em>whole</em> story of Egypt, not one chapter. Pharaohs, monks, sultans and the craftspeople who served them share the same halls.</p>
+        <div class="stats">
+          <div class="stat" data-reveal><strong>5,000+</strong><span>years of Egyptian history on display</span></div>
+          <div class="stat" data-reveal style="--d: 100ms"><strong>22</strong><span>royal mummies, moved here in the Golden Parade of April 2021</span></div>
+          <div class="stat" data-reveal style="--d: 200ms"><strong>3</strong><span>great eras: Ancient, Coptic and Islamic</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eras" aria-labelledby="eras-title" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Three eras</span>
+            <h2 class="title" id="eras-title">One civilization, <em>three</em> eras</h2>
+          </div>
+          <p class="lede">Each era left its own art behind. Choose one to step into the showroom with only its objects on display.</p>
+        </div>
+        <div class="eras">
+          <a class="era" href="artifacts.html" data-era="Ancient" data-reveal>
+            <span class="era__num">I</span>
+            <h3>Ancient Egypt</h3>
+            <p class="era__dates">c. 3100 BC – 30 BC</p>
+            <p>The age of the pharaohs, the pyramids and the gods, when kings ruled as divine figures and artisans built tombs meant to last forever.</p>
+            <span class="era__link">See 2 objects →</span>
+          </a>
+          <a class="era" href="artifacts.html" data-era="Coptic" data-reveal style="--d: 100ms">
+            <span class="era__num">II</span>
+            <h3>Coptic Egypt</h3>
+            <p class="era__dates">1st – 7th century AD</p>
+            <p>As Christianity spread along the Nile, Egyptian craftspeople created an art of their own, from carved stone to bright woven textiles.</p>
+            <span class="era__link">See 2 objects →</span>
+          </a>
+          <a class="era" href="artifacts.html" data-era="Islamic" data-reveal style="--d: 200ms">
+            <span class="era__num">III</span>
+            <h3>Islamic Egypt</h3>
+            <p class="era__dates">From 641 AD</p>
+            <p>Cairo grew into one of the great cities of the Islamic world, famous for its mosques, woodwork, metalwork and calligraphy.</p>
+            <span class="era__link">See 1 object →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-title" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">The collection</span>
+            <h2 class="title" id="featured-title">Five objects, <em>five</em> stories</h2>
+          </div>
+          <p class="lede">Every object here is a real 3D scan of a real artifact. Open one to explore it up close, detail by detail.</p>
+        </div>
+        <div class="cards" data-featured></div>
+      </div>
+    </section>
+
+    <section class="section" id="ar" aria-labelledby="ar-title" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Augmented reality</span>
+            <h2 class="title" id="ar-title">Bring the museum <em>home</em></h2>
+          </div>
+          <p class="lede">On a phone or tablet, any object can step out of the screen and into your room, shown at its real size.</p>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal><h3>Open an object</h3><p>Pick any artifact in the showroom on your phone or tablet.</p></li>
+          <li class="step" data-reveal style="--d: 100ms"><h3>Tap “View in your room”</h3><p>Allow camera access, then slowly move your phone so it can find the floor or a table.</p></li>
+          <li class="step" data-reveal style="--d: 200ms"><h3>Walk around it</h3><p>The object appears at its real size. Step closer to see the paint, the carving and the weave.</p></li>
+        </ol>
+        <div class="devices">
+          <p><strong>iPhone and iPad:</strong> Safari on iOS 12 or later opens objects in AR Quick Look.</p>
+          <p><strong>Android:</strong> Chrome on a phone that supports Google Play Services for AR.</p>
+          <p><strong>Laptop or desktop:</strong> you can turn and zoom every model, but AR needs a phone or tablet.</p>
+        </div>
+        <div class="btns" style="margin-top: 28px"><a class="btn btn--light" href="xr-room.html">Enter the AR & VR room</a><button class="btn" type="button" data-modal="ar-guide">Open the AR guide</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top: 0">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Questions</span>
+          <h2 class="title" id="faq-title">Good to <em>know</em></h2>
+        </div>
+        <div class="faq">
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1">Are these the real objects?</button>
+            <div class="faq__a" id="faq-1"><div><p>Yes. Each model is a photogrammetry scan: hundreds of photos of the real artifact combined into 3D. The scanners are credited on each object's page.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2">Are all five objects in the NMEC?</button>
+            <div class="faq__a" id="faq-2"><div><p>No. The coffin of Sennedjem and the bread-making servant statues are in the NMEC in Cairo. The other three are Coptic and Islamic pieces from Egypt now held in collections abroad, chosen because they have high quality 3D scans.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3">Why can't I see the AR button?</button>
+            <div class="faq__a" id="faq-3"><div><p>AR only appears on phones and tablets that support it. On a laptop you can still turn, zoom and explore every detail of each model.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4">Why is the object so big, or so small, in my room?</button>
+            <div class="faq__a" id="faq-4"><div><p>Objects are shown at roughly their real size. The Mamluk door panel stands about 1.65 m tall, while the Coptic roundel would fit in your hand.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5">Is this the official museum website?</button>
+            <div class="faq__a" id="faq-5"><div><p>No. This is a student project inspired by the National Museum of Egyptian Civilization. Visit the museum's own channels for tickets and opening hours.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit" aria-labelledby="visit-title" style="padding-top: 0">
+      <div class="wrap visit">
+        <div>
+          <span class="eyebrow">Plan your visit</span>
+          <h2 class="title" id="visit-title">See it in <em>person</em></h2>
+          <dl class="ledger" style="margin-top: 28px">
+            <div><dt>Where</dt><dd>Ain El-Seera, Fustat, Old Cairo</dd></div>
+            <div><dt>Highlights</dt><dd>Main Hall · Royal Mummies Hall</dd></div>
+            <div><dt>Opening hours</dt><dd>[Add from the museum's website]</dd></div>
+            <div><dt>Tickets</dt><dd>[Add from the museum's website]</dd></div>
+          </dl>
+          <div class="btns" style="margin-top: 24px">
+            <a class="btn" href="https://www.google.com/maps/search/?api= &query=National+Museum+of+Egyptian+Civilization" target="_blank" rel="noopener">Get directions ↗</a>
+          </div>
+        </div>
+        <form class="signup" novalidate>
+          <h3>Late openings and new objects</h3>
+          <p class="lede">Get an email when a new scan joins the gallery.</p>
+          <label for="email">Email address</label>
+          <div class="signup__row">
+            <input id="email" type="email" name="email" autocomplete="email" placeholder="name@example.com" aria-describedby="signup-msg">
+            <button class="btn btn--light" type="submit">Subscribe</button>
+          </div>
+          <p class="signup__msg" id="signup-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div><h4>Visit</h4><p>National Museum of Egyptian Civilization<br>Ain El-Seera, Fustat, Cairo, Egypt</p></div>
+        <div><h4>Explore</h4><p><a href="artifacts.html">Showroom</a><br><a href="xr-room.html">AR & VR room</a><br><a href="index.html#ar">AR guide</a><br><a href="index.html#faq">FAQ</a></p></div>
+        <div><h4>Credits</h4><p>3D scans from Sketchfab under Creative Commons licences. Each scan is credited on its object page.</p></div>
+      </div>
+      <p class="footer__mark" aria-hidden="true">NMEC</p>
+      <div class="footer__bottom"><span>Student project. Not the official website of the museum.</span><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <div class="modal" id="ar-guide" role="dialog" aria-modal="true" aria-labelledby="ar-guide-title" aria-hidden="true">
+    <div class="modal__box">
+      <button class="modal__close" type="button" aria-label="Close">✕</button>
+      <h2 id="ar-guide-title">Viewing objects in AR</h2>
+      <ol>
+        <li>Open this site on a phone or tablet: Safari on iPhone or iPad, or Chrome on Android.</li>
+        <li>Open any object and tap <strong>View in your room</strong>.</li>
+        <li>Allow camera access when asked.</li>
+        <li>Point the camera at the floor or a table and move it slowly until the object appears.</li>
+        <li>Walk around it. On Android you can drag it to move it.</li>
+      </ol>
+      <p class="lede">No AR button? Your device may not support AR. You can still explore every model in 3D.</p>
+    </div>
+  </div>
+
+  <script>
+
+    const ARTIFACTS = [
+      {
+        id: "sennedjem",
+        name: "Outer coffin of Sennedjem",
+        era: "Ancient",
+        period: "New Kingdom, 19th Dynasty",
+        date: "c. 1290–1213 BC",
+        materialDetail: "Painted wood",
+        origin: "Deir el-Medina, Luxor (tomb TT1)",
+        heldAt: "National Museum of Egyptian Civilization, Cairo",
+        model: "assets/models/sennedjem.glb",
+        image: "assets/images/sennedjem.png",
+        page: "artifact-sennedjem.html",
+        summary: "Sennedjem was not a king. He was a craftsman who decorated the royal tombs, and he used the same skills to prepare his own family's burial.",
+        story: [
+          "Sennedjem lived in Deir el-Medina, the village that housed the artisans who cut and painted the tombs in the Valley of the Kings, during the reigns of Seti I and Ramesses II. He used those same skills on his own family tomb, now known as TT1.",
+          "His tomb was found sealed and undisturbed in 1886, with the coffins of Sennedjem and his family still inside. This outer coffin is shaped like a shrine on a sledge and painted on every side with gods, protective symbols and texts meant to guide him safely into the afterlife."
+        ],
+        meaning: "Most surviving treasures belonged to kings. This coffin shows the beliefs and the craftsmanship of the people who actually built the royal tombs.",
+        credit: { title: "Outer Coffin of Sennedjem", author: "ARVR", url: "https://sketchfab.com/3d-models/3936088285974b558a09a16ebb73a4b7", license: "CC BY-NC-SA 4.0", note: "Cleaned and compressed for the web." },
+        film: { src: "assets/video/sennedjem-animation.mp4", poster: "assets/video/sennedjem-poster.jpg" }
+      },
+      {
+        id: "bread-makers",
+        name: "Servant statues: making bread",
+        era: "Ancient",
+        period: "Old Kingdom",
+        date: "c. 2500–2300 BC",
+        materialDetail: "Painted limestone, with a clay oven",
+        origin: "An Old Kingdom tomb (not recorded with the scan)",
+        heldAt: "National Museum of Egyptian Civilization, Cairo",
+        model: "assets/models/bread-makers.glb",
+        image: "assets/images/bread-makers.png",
+        page: "artifact-bread-makers.html",
+        summary: "Small limestone servants grinding grain and baking bread, placed in a tomb so that its owner would never go hungry.",
+        story: [
+          "Wealthy Egyptians of the Old Kingdom filled their tombs with small figures of servants at work: grinding grain, kneading dough, baking bread and brewing beer. They were sealed away near the tomb chapel, where they were believed to keep working for their owner forever.",
+          "Bread was the most important food in ancient Egypt, eaten by everyone from labourers to kings. Making it was hard daily work. Grain was ground by hand on a stone, the dough was kneaded, and loaves were baked in clay moulds and ovens."
+        ],
+        meaning: "These figures show ordinary work that the grand monuments leave out: the daily labour that kept every Egyptian household, living or dead, fed.",
+        credit: { title: "Baker NMEC", author: "pmanuelian", url: "https://sketchfab.com/3d-models/afbc192d03ca46f59154cb15c426f581", license: "CC BY-NC-SA 4.0", note: "Scanned at the NMEC. Compressed for the web." }
+      },
+      {
+        id: "coptic-roundel",
+        name: "Woven tapestry roundel",
+        era: "Coptic",
+        period: "Late Roman to early Islamic Egypt",
+        date: "c. 4th–8th century AD (typical)",
+        materialDetail: "Tapestry-woven wool and linen (typical)",
+        origin: "Egypt",
+        heldAt: "Not recorded with the scan",
+        model: "assets/models/coptic-roundel.glb",
+        image: "assets/images/coptic-roundel.png",
+        page: "artifact-coptic-roundel.html",
+        summary: "A round tapestry panel of the kind sewn onto the shoulders and skirts of tunics. Woven scenes like this turned clothing into something precious.",
+        story: [
+          "Egypt's dry sand preserved thousands of textiles that would have rotted anywhere else, many of them from burials. Tunics were decorated with woven roundels and bands, made by working dyed wool into undyed linen.",
+          "Christian scenes appear alongside older motifs inherited from Roman art, such as flowers, vines and dancers. Very little was recorded about this particular piece with its scan, so this page only describes what can be seen."
+        ],
+        meaning: "Textiles were the art people actually wore. Pieces like this show how faith and fashion met in the clothes of Coptic Egypt.",
+        credit: { title: "Coptic Textile", author: "sfsheath", url: "https://sketchfab.com/3d-models/8a87aee4f2654821a1548e11b0b0347f", license: "CC BY 4.0", note: "Stood upright and compressed for the web." }
+      },
+      {
+        id: "coptic-stela",
+        name: "Coptic funerary stela",
+        era: "Coptic",
+        period: "Coptic period",
+        date: "5th–7th century AD",
+        materialDetail: "Carved limestone",
+        origin: "Egypt",
+        heldAt: "Egypt Centre, Swansea University (UK), EC519",
+        model: "assets/models/coptic-stela.glb",
+        image: "assets/images/coptic-stela.png",
+        page: "artifact-coptic-stela.html",
+        summary: "A Christian gravestone carved from limestone, its whole face covered in deep relief around a great encircled cross.",
+        story: [
+          "Stelae like this marked Christian burials in Egypt between the 5th and 7th centuries AD, when Coptic Christian art was at its height. Only the front was carved. The back was left rough, because it was never meant to be seen.",
+          "The front is divided by a central vertical band and a horizontal band. At the centre is a large cross inside a circle, with split ends, flanked by stylised plants. Above and below it, panels hold rows of circular medallions filled with rosettes and wheel patterns."
+        ],
+        meaning: "It shows how Egyptian stone carvers, heirs to thousands of years of tomb art, created a new visual language for a Christian Egypt.",
+        credit: { title: "Coptic Funerary Stela (EC519)", author: "TheEgyptCentre", url: "https://sketchfab.com/3d-models/c78ab1deff02492aac03c2182912ae96", license: "CC BY 4.0", note: "Compressed for the web." }
+      },
+      {
+        id: "mamluk-door",
+        name: "Mamluk door panel",
+        era: "Islamic",
+        period: "Mamluk, Cairo",
+        date: "14th century AD",
+        materialDetail: "Wood with ivory inlay",
+        origin: "Cairo, Egypt",
+        heldAt: "Minneapolis Institute of Art (USA), 83.79",
+        model: "assets/models/mamluk-door.glb",
+        image: "assets/images/mamluk-door.png",
+        page: "artifact-mamluk-door.html",
+        summary: "A door panel of wood and ivory, built from a geometric pattern of stars. It probably once stood in a decorated screen inside a Mamluk mosque in Cairo.",
+        story: [
+          "Mamluk Cairo was famous for its woodworkers, who made window grilles, cupboards, doors and furniture for homes, palaces and mosques. Panels like this most likely served as doors within the decorated wooden screens that divided spaces inside a mosque.",
+          "The design is built from three zones, each growing out of an eight-pointed star. Small polygons of inlaid ivory fill each star, and the pattern repeats from zone to zone. It measures about 165 by 65 cm."
+        ],
+        meaning: "Islamic craftsmen created whole worlds from geometry. The panel is rich in decoration, yet every piece follows a strict logic and order.",
+        credit: { title: "Door Panel, 14th century", author: "Minneapolis Institute of Art", url: "https://sketchfab.com/3d-models/cefd48a8a50b4fc39cbe69f3f63e5a37", license: "CC0 (public domain)", note: "Scaled to its real size and compressed for the web." }
+      }
+    ];
+  </script>
+
+  <script>
+    document.documentElement.classList.add("js");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function cardHTML(a) {
+      return `
+        <a class="card" href="${a.page}" data-era="${a.era}" data-reveal>
+          <div class="card__media"><img src="${a.image}" alt="${a.name}" loading="lazy" width="800" height="800"></div>
+          <div class="card__body">
+            <span class="tag" data-era="${a.era}">${a.era} Egypt</span>
+            <h3>${a.name}</h3>
+            <p class="card__meta"><span>${a.date}</span><span>${a.materialDetail}</span></p>
+          </div>
+        </a>`;
+    }
+
+    const nav = document.querySelector(".nav");
+    const burger = document.querySelector(".burger");
+    const menu = document.querySelector(".menu");
+
+    function setSolid() {
+      nav.classList.toggle("is-solid", scrollY > 20);
+    }
+    addEventListener("scroll", setSolid);
+    setSolid();
+
+    function toggleMenu(open) {
+      burger.setAttribute("aria-expanded", open);
+      menu.classList.toggle("is-open", open);
+      document.body.classList.toggle("is-locked", open);
+    }
+    burger.addEventListener("click", function () {
+      toggleMenu(burger.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) toggleMenu(false);
+    });
+
+    const revealer = new IntersectionObserver(function (entries) {
+      for (let i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add("is-in");
+          revealer.unobserve(entries[i].target);
+        }
+      }
+    }, { rootMargin: "0px 0px -10% 0px" });
+
+    function watchReveals() {
+      const items = document.querySelectorAll("[data-reveal]:not(.is-in)");
+      for (let i = 0; i < items.length; i++) {
+        revealer.observe(items[i]);
+      }
+    }
+
+    let lastFocus = null;
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      lastFocus = document.activeElement;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("is-locked");
+      modal.querySelector(".modal__close").focus();
+    }
+    function closeModal(modal) {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("is-locked");
+      if (lastFocus) lastFocus.focus();
+    }
+    document.addEventListener("click", function (e) {
+      const opener = e.target.closest("[data-modal]");
+      if (opener) openModal(opener.dataset.modal);
+      const modal = e.target.closest(".modal");
+      if (modal && (e.target === modal || e.target.closest(".modal__close"))) closeModal(modal);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      const openModals = document.querySelectorAll(".modal.is-open");
+      for (let i = 0; i < openModals.length; i++) {
+        closeModal(openModals[i]);
+      }
+      if (menu.classList.contains("is-open")) toggleMenu(false);
+    });
+
+    const questions = document.querySelectorAll(".faq__q");
+    for (let i = 0; i < questions.length; i++) {
+      questions[i].addEventListener("click", function () {
+        const open = questions[i].getAttribute("aria-expanded") === "true";
+        for (let j = 0; j < questions.length; j++) {
+          questions[j].setAttribute("aria-expanded", "false");
+        }
+        questions[i].setAttribute("aria-expanded", String(!open));
+      });
+    }
+
+    const signup = document.querySelector(".signup");
+    if (signup) {
+      signup.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const input = signup.querySelector("input");
+        const msg = signup.querySelector(".signup__msg");
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+        if (ok) {
+          msg.textContent = "Thank you. You're on the list for new objects and late openings.";
+          msg.className = "signup__msg is-ok";
+          input.value = "";
+        } else {
+          msg.textContent = "Please enter a valid email address, like name@example.com.";
+          msg.className = "signup__msg is-error";
+        }
+        input.setAttribute("aria-invalid", String(!ok));
+      });
+    }
+
+    const featured = document.querySelector("[data-featured]");
+    if (featured) {
+      let html = "";
+      for (let i = 0; i < ARTIFACTS.length; i++) {
+        html += cardHTML(ARTIFACTS[i]);
+      }
+      featured.innerHTML = html;
+    }
+
+    function sway(viewer) {
+      let pausedUntil = 0;
+      viewer.addEventListener("camera-change", function (e) {
+        if (e.detail.source === "user-interaction") pausedUntil = performance.now() + 4000;
+      });
+      function tick(now) {
+        if (viewer.dataset.sway === "on" && viewer.loaded && now > pausedUntil) {
+          const orbit = viewer.getCameraOrbit();
+          viewer.cameraOrbit = `${28 * Math.sin(now / 2600)}deg ${orbit.phi}rad ${orbit.radius}m`;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    if (!reduceMotion) {
+      const viewers = document.querySelectorAll("model-viewer[data-sway]");
+      for (let i = 0; i < viewers.length; i++) {
+        sway(viewers[i]);
+      }
+    }
+
+    watchReveals();
+  </script>
+</body>
+</html>

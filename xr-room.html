@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR &amp; VR room · NMEC Virtual Gallery</title>
+  <meta name="description" content="Walk through a dark exhibition hall with all five 3D artifacts on lit stands. Works in the browser, in VR headsets and in AR on supported phones.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- A-Frame: builds the 3D room and handles VR headsets and AR phones (WebXR) -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <!-- qrcode.js: draws the QR code for phones -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav is-solid">
+    <div class="wrap nav__in">
+      <a class="logo" href="index.html" aria-label="NMEC Virtual Gallery, home">NMEC <span>Virtual Gallery</span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="artifacts.html">Showroom</a>
+        <a href="xr-room.html" aria-current="page">AR &amp; VR room</a>
+        <a href="index.html#eras">Eras</a>
+        <a href="index.html#ar">AR guide</a>
+        <a href="index.html#visit">Visit</a>
+      </nav>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </header>
+  <nav class="menu" id="menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="artifacts.html">Showroom</a>
+    <a href="xr-room.html" aria-current="page">AR &amp; VR room</a>
+    <a href="index.html#eras">Eras</a>
+    <a href="index.html#ar">AR guide</a>
+    <a href="index.html#visit">Visit</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= THE 3D ROOM ================= -->
+    <section class="xr" aria-labelledby="xr-title">
+
+      <div class="xr__scene">
+        <!--
+          a-scene = the whole 3D world.
+          embedded            -> lives inside this section instead of taking over the page
+          xr-mode-ui          -> we hide A-Frame's own buttons and use our own (Enter VR / Enter AR)
+          shadow              -> lets the spotlights cast soft shadows
+          gltf-model          -> our .glb files are Draco-compressed, so A-Frame needs the Draco decoder
+        -->
+        <a-scene embedded
+          xr-mode-ui="enabled: false"
+          loading-screen="enabled: false"
+          device-orientation-permission-ui="enabled: false"
+          renderer="antialias: true; colorManagement: true; toneMapping: ACESFilmic; exposure: 0.95"
+          shadow="type: pcfsoft"
+          gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.7/">
+
+          <!-- The room: floor + round wall. Hidden in AR so the objects appear in your real room. -->
+          <a-entity id="room" hide-on-enter-ar>
+            <a-circle radius="7" rotation="-90 0 0" material="color: #15120e; roughness: 0.9" shadow="receive: true"></a-circle>
+            <a-cylinder radius="7" height="5" position="0 2.5 0" open-ended="true" material="color: #0e0c0a; side: back; roughness: 1"></a-cylinder>
+            <a-circle radius="7" rotation="90 0 0" position="0 5 0" material="color: #080706; side: double"></a-circle>
+          </a-entity>
+
+          <!-- Very soft general light, so the hall is dark and the spotlights stand out -->
+          <a-entity light="type: ambient; color: #fff1dc; intensity: 0.25"></a-entity>
+          <a-entity light="type: hemisphere; color: #ffe2b8; groundColor: #0c0b0a; intensity: 0.35"></a-entity>
+
+          <!-- The five stands are added here by JavaScript (see buildHall below) -->
+          <a-entity id="hall"></a-entity>
+
+          <!-- You: the "rig" moves you around, the camera is your eyes, the hands are VR controllers -->
+          <a-entity id="rig" stick-walk>
+            <a-entity id="cam" camera position="0 1.6 0"
+              look-controls="magicWindowTrackingEnabled: false"
+              wasd-controls="acceleration: 22" stay-inside></a-entity>
+            <a-entity id="left-hand" hand-controls="hand: left; handModelStyle: lowPoly; color: #ffd9a3"></a-entity>
+            <a-entity id="right-hand" hand-controls="hand: right; handModelStyle: lowPoly; color: #ffd9a3"></a-entity>
+          </a-entity>
+        </a-scene>
+      </div>
+
+      <!-- Loading screen, hidden once every model has arrived -->
+      <div class="xr__loader" aria-live="polite">
+        <div class="xr__loader-in">
+          <span class="xr__spinner" aria-hidden="true"></span>
+          <p>Switching on the spotlights…</p>
+        </div>
+      </div>
+
+      <!-- Intro card + Enter VR / Enter AR buttons -->
+      <div class="xr__intro">
+        <span class="eyebrow">AR &amp; VR room</span>
+        <h1 id="xr-title">Step into the <em>hall</em></h1>
+        <p class="xr__text">All five objects on their own stands, each under a spotlight. Walk around them in your browser, in a VR headset, or in your own room with AR.</p>
+        <div class="btns">
+          <button class="btn btn--light" type="button" id="enter-vr" hidden>Enter VR</button>
+          <button class="btn btn--light" type="button" id="enter-ar" hidden>Enter AR</button>
+        </div>
+        <p class="xr__status" id="xr-status">Checking what this device supports…</p>
+        <p class="xr__keys">Drag to look around · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to walk</p>
+      </div>
+
+      <!-- QR code for phones (desktop only) -->
+      <aside class="xr__qr" aria-labelledby="qr-title">
+        <h2 id="qr-title">On your phone?</h2>
+        <p>Scan to open this room on your phone or headset browser.</p>
+        <div class="xr__qr-code" id="qr"></div>
+        <p class="xr__qr-note" id="qr-note" hidden></p>
+      </aside>
+
+      <!-- Bottom bar: info about the chosen object + buttons to walk to each stand -->
+      <div class="xr__bar">
+        <div class="xr__info" id="xr-info" aria-live="polite">
+          <span class="tag">Guided tour</span>
+          <h2>Choose an object</h2>
+          <p>Tap a name below and you will walk straight to its stand.</p>
+        </div>
+        <div class="xr__chips" id="xr-chips" role="group" aria-label="Walk to an object"></div>
+      </div>
+    </section>
+
+
+    <!-- ================= DEVICE COMPATIBILITY ================= -->
+    <section class="section" aria-labelledby="compat-title">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Compatibility</span>
+            <h2 class="title" id="compat-title">One room, <em>every</em> screen</h2>
+          </div>
+          <p class="lede">The room is built with WebXR, so it opens straight from the browser. Nothing to install.</p>
+        </div>
+
+        <div class="devices-grid">
+          <div class="device" data-device="desktop">
+            <span class="device__here">This device</span>
+            <h3>Laptop and desktop</h3>
+            <p>Drag with the mouse to look around and walk with <strong>W A S D</strong> or the arrow keys. Use the buttons to jump to each stand.</p>
+          </div>
+          <div class="device" data-device="android">
+            <span class="device__here">This device</span>
+            <h3>Android phones</h3>
+            <p>In Chrome, tap <strong>Enter AR</strong>. Point the camera at the floor and the five stands appear around you, at real size.</p>
+          </div>
+          <div class="device" data-device="ios">
+            <span class="device__here">This device</span>
+            <h3>iPhone and iPad</h3>
+            <p>Safari can show the room in 3D but cannot open AR scenes yet. For AR, open any <a href="artifacts.html">object page</a> and tap <strong>View in your room</strong>.</p>
+          </div>
+          <div class="device" data-device="headset">
+            <span class="device__here">This device</span>
+            <h3>VR and XR headsets</h3>
+            <p>On Meta Quest, Pico or Apple Vision Pro, open this page in the headset browser and tap <strong>Enter VR</strong>. Left stick walks, right stick turns. Quest can also use <strong>Enter AR</strong> for passthrough.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div><h4>Visit</h4><p>National Museum of Egyptian Civilization<br>Ain El-Seera, Fustat, Cairo, Egypt</p></div>
+        <div><h4>Explore</h4><p><a href="artifacts.html">Showroom</a><br><a href="xr-room.html">AR &amp; VR room</a><br><a href="index.html#ar">AR guide</a><br><a href="index.html#faq">FAQ</a></p></div>
+        <div><h4>Credits</h4><p>3D scans from Sketchfab under Creative Commons licences. Each scan is credited on its object page.</p></div>
+      </div>
+      <p class="footer__mark" aria-hidden="true">NMEC</p>
+      <div class="footer__bottom"><span>Student project. Not the official website of the museum.</span><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // ------------------------------------------------------------
+    // 1. SETTINGS
+    // ------------------------------------------------------------
+
+    
+    const SITE_URL = "https://js.yaseenelbanna.com/nmec/";
+
+    
+    const ROOM = [
+      { id: "sennedjem", name: "Outer coffin of Sennedjem", era: "Ancient", date: "c. 1290–1213 BC",
+        model: "assets/models/sennedjem.glb", page: "artifact-sennedjem.html",
+        plinth: [2.0, 0.45, 0.95], scale: 1, height: 0.92,
+        summary: "Sennedjem was a craftsman who decorated the royal tombs, and used the same skills to prepare his own family's burial." },
+      { id: "bread-makers", name: "Servant statues: making bread", era: "Ancient", date: "c. 2500–2300 BC",
+        model: "assets/models/bread-makers.glb", page: "artifact-bread-makers.html",
+        plinth: [1.15, 0.9, 0.8], scale: 1, height: 0.41,
+        summary: "Small limestone servants grinding grain and baking bread, placed in a tomb so that its owner would never go hungry." },
+      { id: "coptic-roundel", name: "Woven tapestry roundel", era: "Coptic", date: "c. 4th–8th century AD",
+        model: "assets/models/coptic-roundel.glb", page: "artifact-coptic-roundel.html",
+        plinth: [0.55, 1.0, 0.45], scale: 3, height: 0.42,
+        summary: "A round tapestry panel of the kind sewn onto tunics. Woven scenes like this turned clothing into something precious." },
+      { id: "coptic-stela", name: "Coptic funerary stela", era: "Coptic", date: "5th–7th century AD",
+        model: "assets/models/coptic-stela.glb", page: "artifact-coptic-stela.html",
+        plinth: [0.55, 1.0, 0.45], scale: 1, height: 0.52,
+        summary: "A Christian gravestone carved from limestone, its whole face covered in deep relief around a great encircled cross." },
+      { id: "mamluk-door", name: "Mamluk door panel", era: "Islamic", date: "14th century AD",
+        model: "assets/models/mamluk-door.glb", page: "artifact-mamluk-door.html",
+        plinth: [0.85, 0.12, 0.45], scale: 1, height: 1.65,
+        summary: "A door panel of wood and ivory, built from a geometric pattern of stars, probably from a screen inside a Mamluk mosque." }
+    ];
+
+    const ERA_COLOR = { Ancient: "#e0a85c", Coptic: "#d98272", Islamic: "#6cc3b3" };
+    const RADIUS = 3.2;          // how far each stand is from the middle of the room
+    const LIGHT_POS = [0, 3.6, 1.7]; // spotlight position, above and in front of each stand
+
+
+    // ------------------------------------------------------------
+    // 2. SMALL A-FRAME COMPONENTS (extra behaviours for 3D objects)
+    // ------------------------------------------------------------
+
+    // VR controllers: left stick walks, right stick turns in 30° steps.
+    AFRAME.registerComponent("stick-walk", {
+      init: function () {
+        this.move = { x: 0, y: 0 };
+        this.canTurn = true;
+        this.forward = new THREE.Vector3();
+        this.side = new THREE.Vector3();
+        const self = this;
+
+        document.getElementById("left-hand").addEventListener("thumbstickmoved", function (e) {
+          self.move.x = e.detail.x;
+          self.move.y = e.detail.y;
+        });
+        document.getElementById("right-hand").addEventListener("thumbstickmoved", function (e) {
+          if (Math.abs(e.detail.x) > 0.7 && self.canTurn) {
+            self.el.object3D.rotation.y -= Math.sign(e.detail.x) * Math.PI / 6;
+            self.canTurn = false;
+          }
+          if (Math.abs(e.detail.x) < 0.3) self.canTurn = true;
+        });
+      },
+      tick: function (time, delta) {
+        if (!delta || (Math.abs(this.move.x) < 0.15 && Math.abs(this.move.y) < 0.15)) return;
+        const cam = document.getElementById("cam").getObject3D("camera");
+        cam.getWorldDirection(this.forward);
+        this.forward.y = 0;
+        this.forward.normalize();
+        this.side.crossVectors(this.forward, new THREE.Vector3(0, 1, 0));
+        const speed = 1.4 * delta / 1000; // metres per second
+        const pos = this.el.object3D.position;
+        pos.addScaledVector(this.forward, -this.move.y * speed);
+        pos.addScaledVector(this.side, this.move.x * speed);
+      }
+    });
+
+    // Stops you walking through the wall on a laptop.
+    AFRAME.registerComponent("stay-inside", {
+      tick: function () {
+        const p = this.el.object3D.position;
+        const rig = document.getElementById("rig").object3D.position;
+        const x = p.x + rig.x;
+        const z = p.z + rig.z;
+        const d = Math.sqrt(x * x + z * z);
+        if (d > 6) {
+          p.x = x * 6 / d - rig.x;
+          p.z = z * 6 / d - rig.z;
+        }
+      }
+    });
+
+
+    // ------------------------------------------------------------
+    // 3. BUILD THE HALL: one stand + spotlight + label per object
+    // ------------------------------------------------------------
+    function buildHall() {
+      const hall = document.getElementById("hall");
+
+      for (let i = 0; i < ROOM.length; i++) {
+        const a = ROOM[i];
+        const angle = i * (360 / ROOM.length);       // spread the stands in a circle
+        const rad = angle * Math.PI / 180;
+        const x = RADIUS * Math.sin(rad);
+        const z = -RADIUS * Math.cos(rad);
+        const w = a.plinth[0], h = a.plinth[1], d = a.plinth[2];
+        const aimY = h + a.height * 0.5;             // middle of the object
+
+        // Work out the angle of the light beam (from the lamp down to the object)
+        const dy = aimY - LIGHT_POS[1];
+        const dz = 0 - LIGHT_POS[2];
+        const beamLength = Math.sqrt(dy * dy + dz * dz) + 0.6;
+        const beamTilt = Math.atan2(-dy, dz) * 180 / Math.PI;
+        const beamWidth = Math.max(0.55, a.height * 0.55);
+
+        const stand = document.createElement("a-entity");
+        stand.setAttribute("position", x + " 0 " + z);
+        stand.setAttribute("rotation", "0 " + (-angle) + " 0"); // face the middle of the room
+
+        stand.innerHTML = `
+          <!-- the plinth (stand) with a thin bronze edge on top -->
+          <a-box width="${w}" height="${h}" depth="${d}" position="0 ${h / 2} 0"
+            material="color: #1f1a14; roughness: 0.8" shadow="cast: true; receive: true"></a-box>
+          <a-box width="${w + 0.04}" height="0.025" depth="${d + 0.04}" position="0 ${h} 0"
+            material="color: #6b5435; roughness: 0.4; metalness: 0.6" shadow="receive: true"></a-box>
+
+          <!-- the 3D model, swaying gently so you see more of it -->
+          <a-entity position="0 ${h + 0.0125} 0"
+            animation="property: rotation; from: 0 -14 0; to: 0 14 0; dir: alternate; loop: true; dur: 7000; easing: easeInOutSine">
+            <a-entity gltf-model="${a.model}" scale="${a.scale} ${a.scale} ${a.scale}" shadow="cast: true; receive: true"></a-entity>
+          </a-entity>
+
+          <!-- an invisible point the spotlight aims at -->
+          <a-entity id="aim-${a.id}" position="0 ${aimY} 0"></a-entity>
+
+          <!-- the spotlight -->
+          <a-entity position="${LIGHT_POS.join(" ")}"
+            light="type: spot; color: #ffdcab; intensity: 11; distance: 9; decay: 1.6; angle: 24; penumbra: 0.65;
+                   castShadow: true; shadowMapWidth: 1024; shadowMapHeight: 1024; shadowBias: -0.0005; target: #aim-${a.id}"></a-entity>
+
+          <!-- the visible beam of light (hidden in AR) -->
+          <a-entity position="${LIGHT_POS.join(" ")}" rotation="${beamTilt} 0 0" hide-on-enter-ar>
+            <a-cone position="0 0 ${beamLength / 2}" rotation="90 0 0" height="${beamLength}"
+              radius-top="${beamWidth}" radius-bottom="0.06" open-ended="true" segments-radial="32"
+              material="shader: flat; color: #ffd9a3; opacity: 0.045; transparent: true; side: double; depthWrite: false; blending: additive"></a-cone>
+          </a-entity>
+          <a-sphere position="${LIGHT_POS.join(" ")}" radius="0.07" material="shader: flat; color: #fff3df" hide-on-enter-ar></a-sphere>
+
+          <!-- the label on a small stand beside the object -->
+          <a-entity position="${w / 2 + 0.35} 0 ${d / 2 + 0.15}" rotation="0 -20 0">
+            <a-cylinder radius="0.02" height="0.95" position="0 0.475 0" material="color: #2b241b; metalness: 0.5"></a-cylinder>
+            <a-entity position="0 1.0 0" rotation="-35 0 0">
+              <a-plane width="0.56" height="0.3" material="shader: flat; color: #17130f"></a-plane>
+              <a-plane width="0.008" height="0.22" position="-0.25 0 0.002" material="shader: flat; color: ${ERA_COLOR[a.era]}"></a-plane>
+              <a-text value="${a.name}" position="-0.225 0.085 0.003" width="0.47" wrap-count="24"
+                anchor="left" baseline="top" color="#f1eadf"></a-text>
+              <a-text value="${a.era} Egypt  ·  ${a.date}\n${a.scale === 1 ? "Shown at real size" : "Shown " + a.scale + "x larger than real life"}"
+                position="-0.225 -0.03 0.003" width="0.47" wrap-count="38" anchor="left" baseline="top" color="#a89f91"></a-text>
+            </a-entity>
+          </a-entity>`;
+
+        hall.appendChild(stand);
+        a.angle = angle;
+      }
+    }
+    buildHall();
+
+
+    // ------------------------------------------------------------
+    // 4. GUIDED TOUR: walk to a stand when a button is pressed
+    // ------------------------------------------------------------
+    const rig = document.getElementById("rig");
+    const camEl = document.getElementById("cam");
+    const chips = document.getElementById("xr-chips");
+    const info = document.getElementById("xr-info");
+
+    for (let i = 0; i < ROOM.length; i++) {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.type = "button";
+      b.textContent = ROOM[i].name;
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.era = ROOM[i].era;
+      b.addEventListener("click", function () { walkTo(i); });
+      chips.appendChild(b);
+    }
+
+    function walkTo(i) {
+      const a = ROOM[i];
+      const rad = a.angle * Math.PI / 180;
+      const distance = Math.min(2.6, 1.3 + a.height * 0.9 + a.plinth[0] * 0.3); // closer for small objects
+      const stop = RADIUS - distance;
+      const x = stop * Math.sin(rad);
+      const z = -stop * Math.cos(rad);
+
+      // Combine where you are looking with where the rig is facing,
+      // then turn the shortest way round to face the stand.
+      const look = camEl.components["look-controls"];
+      const rigYaw = rig.object3D.rotation.y * 180 / Math.PI;
+      const lookYaw = look.yawObject.rotation.y * 180 / Math.PI;
+      const now = rigYaw + lookYaw;
+      look.yawObject.rotation.y = 0;
+      look.pitchObject.rotation.x = 0;
+      const aimY = a.plinth[1] + a.height * 0.5;
+      const tilt = Math.atan2(aimY - 1.6, RADIUS - stop); // look slightly down at the object
+      rig.object3D.rotation.y = now * Math.PI / 180;
+      const turn = ((-a.angle - now) % 360 + 540) % 360 - 180;
+
+      look.pitchObject.rotation.x = tilt;
+      rig.setAttribute("animation__move", { property: "position", to: x + " 0 " + z, dur: 1400, easing: "easeInOutCubic" });
+      rig.setAttribute("animation__turn", { property: "rotation", to: "0 " + (now + turn) + " 0", dur: 1400, easing: "easeInOutCubic" });
+      camEl.setAttribute("animation__reset", { property: "position", to: "0 1.6 0", dur: 1400, easing: "easeInOutCubic" });
+
+      // Update the info card and the buttons
+      info.innerHTML = `
+        <span class="tag" data-era="${a.era}">${a.era} Egypt · ${a.date}</span>
+        <h2>${a.name}</h2>
+        <p>${a.summary}</p>
+        <a class="xr__more" href="${a.page}">Read its story →</a>`;
+      const buttons = chips.querySelectorAll(".chip");
+      for (let j = 0; j < buttons.length; j++) {
+        buttons[j].setAttribute("aria-pressed", String(j === i));
+      }
+    }
+
+
+    // ------------------------------------------------------------
+    // 5. LOADING SCREEN: hide it once all five models have loaded
+    // ------------------------------------------------------------
+    const scene = document.querySelector("a-scene");
+    const loader = document.querySelector(".xr__loader");
+    let loaded = 0;
+    function modelDone() {
+      loaded++;
+      if (loaded >= ROOM.length) loader.classList.add("is-done");
+    }
+    scene.addEventListener("model-loaded", modelDone);
+    scene.addEventListener("model-error", modelDone);
+    setTimeout(function () { loader.classList.add("is-done"); }, 15000); // never wait forever
+
+
+    // ------------------------------------------------------------
+    // 6. ENTER VR / ENTER AR: only show the buttons this device can use
+    // ------------------------------------------------------------
+    const btnVR = document.getElementById("enter-vr");
+    const btnAR = document.getElementById("enter-ar");
+    const status = document.getElementById("xr-status");
+    const ua = navigator.userAgent;
+    const isAndroid = /Android/.test(ua);
+    const isIOS = /iPhone|iPad|iPod/.test(ua) || (!isAndroid && navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    async function checkXR() {
+      let vr = false;
+      let ar = false;
+      if (navigator.xr) {
+        try { vr = await navigator.xr.isSessionSupported("immersive-vr"); } catch (e) {}
+        try { ar = await navigator.xr.isSessionSupported("immersive-ar"); } catch (e) {}
+      }
+      btnVR.hidden = !vr;
+      btnAR.hidden = !ar;
+
+      let device = "desktop";
+      if (vr) device = "headset";
+      else if (isIOS) device = "ios";
+      else if (isAndroid) device = "android";
+      const card = document.querySelector('[data-device="' + device + '"]');
+      if (card) card.classList.add("is-here");
+
+      if (vr && ar) status.textContent = "Headset found. Choose VR for the full hall, or AR to place it in your room.";
+      else if (vr) status.textContent = "VR headset found. Tap Enter VR to step inside.";
+      else if (ar) status.textContent = "Your phone supports AR. Tap Enter AR and point it at the floor.";
+      else if (!window.isSecureContext) status.textContent = "AR and VR need a secure https:// link. Open the live site to use them.";
+      else if (isIOS) status.textContent = "iPhone and iPad can't open AR scenes in Safari yet. Use View in your room on any object page.";
+      else status.textContent = "No headset or AR found here, but you can still walk the hall.";
+    }
+    checkXR();
+
+    btnVR.addEventListener("click", function () { scene.enterVR(); });
+    btnAR.addEventListener("click", function () { scene.enterAR(); });
+
+
+    // ------------------------------------------------------------
+    // 7. QR CODE for phones
+    // ------------------------------------------------------------
+    const link = SITE_URL || location.href.split("#")[0];
+    new QRCode(document.getElementById("qr"), {
+      text: link,
+      width: 160,
+      height: 160,
+      colorDark: "#0c0b0a",
+      colorLight: "#f1eadf",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+    if (!SITE_URL && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+      const note = document.getElementById("qr-note");
+      note.textContent = "This code points to localhost, which a phone can't open. Add your live link to SITE_URL in xr-room.html.";
+      note.hidden = false;
+    }
+
+
+    // ------------------------------------------------------------
+    // 8. MOBILE MENU (same as the other pages)
+    // ------------------------------------------------------------
+    const burger = document.querySelector(".burger");
+    const menu = document.querySelector(".menu");
+    function toggleMenu(open) {
+      burger.setAttribute("aria-expanded", open);
+      menu.classList.toggle("is-open", open);
+      document.body.classList.toggle("is-locked", open);
+    }
+    burger.addEventListener("click", function () {
+      toggleMenu(burger.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) toggleMenu(false);
+    });
+  </script>
+</body>
+</html>

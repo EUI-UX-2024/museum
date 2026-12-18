@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artifact · NMEC Virtual Gallery</title>
+  <meta name="description" content="Explore this artifact in 3D and AR.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body data-artifact="bread-makers">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="logo" href="index.html" aria-label="NMEC Virtual Gallery, home">NMEC <span>Virtual Gallery</span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="artifacts.html" aria-current="page">Showroom</a>
+        <a href="xr-room.html">AR &amp; VR room</a>
+        <a href="index.html#eras">Eras</a>
+        <a href="index.html#ar">AR guide</a>
+        <a href="index.html#visit">Visit</a>
+      </nav>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </header>
+  <nav class="menu" id="menu" aria-label="Mobile">
+    <a href="index.html">Home</a>
+    <a href="artifacts.html" aria-current="page">Showroom</a>
+    <a href="xr-room.html">AR &amp; VR room</a>
+    <a href="index.html#eras">Eras</a>
+    <a href="index.html#ar">AR guide</a>
+    <a href="index.html#visit">Visit</a>
+  </nav>
+
+  <main id="main">
+
+    <section class="object-hero stage" aria-labelledby="object-title">
+      <div class="stage__beam" aria-hidden="true"></div>
+      <div class="stage__pool" aria-hidden="true"></div>
+      <div class="wrap object-hero__copy">
+        <a class="btn" href="artifacts.html" style="justify-self: start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Showroom</a>
+        <span class="tag" data-era="Ancient" style="justify-self: start"></span>
+        <h1 id="object-title"></h1>
+        <p class="lede" data-date></p>
+        <p class="lede" data-summary></p>
+        <div class="toolbar" role="group" aria-label="View">
+          <button class="chip" type="button" data-rotate aria-pressed="true">Gentle sway</button>
+          <button class="chip" type="button" data-reset>Reset view</button>
+          <button class="chip" type="button" data-modal="ar-guide">How AR works</button>
+        </div>
+      </div>
+      <div class="object-hero__model">
+        <div class="float">
+          <model-viewer camera-controls data-sway="on" touch-action="pan-y"
+            camera-orbit="0deg 78deg 105%"
+            exposure="1" environment-image="neutral" shadow-intensity="0" interaction-prompt="none"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
+            <button class="btn btn--light ar-btn" slot="ar-button" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg> View in your room</button>
+          </model-viewer>
+        </div>
+        <div class="float__shadow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="facts-title">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Key facts</span>
+          <h2 class="title" id="facts-title">At a <em>glance</em></h2>
+        </div>
+        <dl class="facts" data-reveal></dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="story-title" style="padding-top: 0">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Behind the object</span>
+          <h2 class="title" id="story-title">The <em>story</em></h2>
+        </div>
+        <div class="prose" data-reveal>
+          <p data-story></p>
+          <div class="details">
+            <div class="details__body"><div><p data-story-more style="margin-top: 18px"></p></div></div>
+            <button class="btn" type="button" aria-expanded="false" style="margin-top: 20px">Read the full story</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Why it matters" style="padding-top: 0">
+      <div class="wrap">
+        <blockquote class="quote" data-reveal>
+          <span class="eyebrow">Why it matters</span>
+          <p data-meaning style="margin-top: 14px"></p>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="film-title" style="padding-top: 0" data-film>
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Made in Blender</span>
+          <h2 class="title" id="film-title">On display, <em>after dark</em></h2>
+          <p class="lede" style="margin-top: 16px">The same 3D scan, lit and filmed in a virtual gallery built in Blender.</p>
+        </div>
+        <div class="film" data-reveal><video controls muted loop playsinline preload="none" aria-label="Animated render of the coffin on a plinth"></video></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ar-title" style="padding-top: 0">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">In your space</span>
+          <h2 class="title" id="ar-title">See it at <em>real size</em></h2>
+        </div>
+        <div>
+          <p class="lede">On a phone or tablet, tap <strong>View in your room</strong> on the model to place it in front of you at its real size.</p>
+          <div class="btns" style="margin: 20px 0 28px"><button class="btn" type="button" data-modal="ar-guide">Open the AR guide</button></div>
+          <p class="credit" data-credit></p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="section" aria-label="More objects" style="padding-top: 0">
+      <div class="wrap pager"></div>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div><h4>Visit</h4><p>National Museum of Egyptian Civilization<br>Ain El-Seera, Fustat, Cairo, Egypt</p></div>
+        <div><h4>Explore</h4><p><a href="artifacts.html">Showroom</a><br><a href="xr-room.html">AR &amp; VR room</a><br><a href="index.html#ar">AR guide</a><br><a href="index.html#faq">FAQ</a></p></div>
+        <div><h4>Credits</h4><p>3D scans from Sketchfab under Creative Commons licences. Each scan is credited on its object page.</p></div>
+      </div>
+      <p class="footer__mark" aria-hidden="true">NMEC</p>
+      <div class="footer__bottom"><span>Student project. Not the official website of the museum.</span><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <div class="modal" id="ar-guide" role="dialog" aria-modal="true" aria-labelledby="ar-guide-title" aria-hidden="true">
+    <div class="modal__box">
+      <button class="modal__close" type="button" aria-label="Close">✕</button>
+      <h2 id="ar-guide-title">Viewing objects in AR</h2>
+      <ol>
+        <li>Open this site on a phone or tablet: Safari on iPhone or iPad, or Chrome on Android.</li>
+        <li>Open any object and tap <strong>View in your room</strong>.</li>
+        <li>Allow camera access when asked.</li>
+        <li>Point the camera at the floor or a table and move it slowly until the object appears.</li>
+        <li>Walk around it. On Android you can drag it to move it.</li>
+      </ol>
+      <p class="lede">No AR button? Your device may not support AR. You can still explore every model in 3D.</p>
+    </div>
+  </div>
+
+  <script>
+
+    const ARTIFACTS = [
+      {
+        id: "sennedjem",
+        name: "Outer coffin of Sennedjem",
+        era: "Ancient",
+        period: "New Kingdom, 19th Dynasty",
+        date: "c. 1290–1213 BC",
+        materialDetail: "Painted wood",
+        origin: "Deir el-Medina, Luxor (tomb TT1)",
+        heldAt: "National Museum of Egyptian Civilization, Cairo",
+        model: "assets/models/sennedjem.glb",
+        image: "assets/images/sennedjem.png",
+        page: "artifact-sennedjem.html",
+        summary: "Sennedjem was not a king. He was a craftsman who decorated the royal tombs, and he used the same skills to prepare his own family's burial.",
+        story: [
+          "Sennedjem lived in Deir el-Medina, the village that housed the artisans who cut and painted the tombs in the Valley of the Kings, during the reigns of Seti I and Ramesses II. He used those same skills on his own family tomb, now known as TT1.",
+          "His tomb was found sealed and undisturbed in 1886, with the coffins of Sennedjem and his family still inside. This outer coffin is shaped like a shrine on a sledge and painted on every side with gods, protective symbols and texts meant to guide him safely into the afterlife."
+        ],
+        meaning: "Most surviving treasures belonged to kings. This coffin shows the beliefs and the craftsmanship of the people who actually built the royal tombs.",
+        credit: { title: "Outer Coffin of Sennedjem", author: "ARVR", url: "https://sketchfab.com/3d-models/3936088285974b558a09a16ebb73a4b7", license: "CC BY-NC-SA 4.0", note: "Cleaned and compressed for the web." },
+        film: { src: "assets/video/sennedjem-animation.mp4", poster: "assets/video/sennedjem-poster.jpg" }
+      },
+      {
+        id: "bread-makers",
+        name: "Servant statues: making bread",
+        era: "Ancient",
+        period: "Old Kingdom",
+        date: "c. 2500–2300 BC",
+        materialDetail: "Painted limestone, with a clay oven",
+        origin: "An Old Kingdom tomb (not recorded with the scan)",
+        heldAt: "National Museum of Egyptian Civilization, Cairo",
+        model: "assets/models/bread-makers.glb",
+        image: "assets/images/bread-makers.png",
+        page: "artifact-bread-makers.html",
+        summary: "Small limestone servants grinding grain and baking bread, placed in a tomb so that its owner would never go hungry.",
+        story: [
+          "Wealthy Egyptians of the Old Kingdom filled their tombs with small figures of servants at work: grinding grain, kneading dough, baking bread and brewing beer. They were sealed away near the tomb chapel, where they were believed to keep working for their owner forever.",
+          "Bread was the most important food in ancient Egypt, eaten by everyone from labourers to kings. Making it was hard daily work. Grain was ground by hand on a stone, the dough was kneaded, and loaves were baked in clay moulds and ovens."
+        ],
+        meaning: "These figures show ordinary work that the grand monuments leave out: the daily labour that kept every Egyptian household, living or dead, fed.",
+        credit: { title: "Baker NMEC", author: "pmanuelian", url: "https://sketchfab.com/3d-models/afbc192d03ca46f59154cb15c426f581", license: "CC BY-NC-SA 4.0", note: "Scanned at the NMEC. Compressed for the web." }
+      },
+      {
+        id: "coptic-roundel",
+        name: "Woven tapestry roundel",
+        era: "Coptic",
+        period: "Late Roman to early Islamic Egypt",
+        date: "c. 4th–8th century AD (typical)",
+        materialDetail: "Tapestry-woven wool and linen (typical)",
+        origin: "Egypt",
+        heldAt: "Not recorded with the scan",
+        model: "assets/models/coptic-roundel.glb",
+        image: "assets/images/coptic-roundel.png",
+        page: "artifact-coptic-roundel.html",
+        summary: "A round tapestry panel of the kind sewn onto the shoulders and skirts of tunics. Woven scenes like this turned clothing into something precious.",
+        story: [
+          "Egypt's dry sand preserved thousands of textiles that would have rotted anywhere else, many of them from burials. Tunics were decorated with woven roundels and bands, made by working dyed wool into undyed linen.",
+          "Christian scenes appear alongside older motifs inherited from Roman art, such as flowers, vines and dancers. Very little was recorded about this particular piece with its scan, so this page only describes what can be seen."
+        ],
+        meaning: "Textiles were the art people actually wore. Pieces like this show how faith and fashion met in the clothes of Coptic Egypt.",
+        credit: { title: "Coptic Textile", author: "sfsheath", url: "https://sketchfab.com/3d-models/8a87aee4f2654821a1548e11b0b0347f", license: "CC BY 4.0", note: "Stood upright and compressed for the web." }
+      },
+      {
+        id: "coptic-stela",
+        name: "Coptic funerary stela",
+        era: "Coptic",
+        period: "Coptic period",
+        date: "5th–7th century AD",
+        materialDetail: "Carved limestone",
+        origin: "Egypt",
+        heldAt: "Egypt Centre, Swansea University (UK), EC519",
+        model: "assets/models/coptic-stela.glb",
+        image: "assets/images/coptic-stela.png",
+        page: "artifact-coptic-stela.html",
+        summary: "A Christian gravestone carved from limestone, its whole face covered in deep relief around a great encircled cross.",
+        story: [
+          "Stelae like this marked Christian burials in Egypt between the 5th and 7th centuries AD, when Coptic Christian art was at its height. Only the front was carved. The back was left rough, because it was never meant to be seen.",
+          "The front is divided by a central vertical band and a horizontal band. At the centre is a large cross inside a circle, with split ends, flanked by stylised plants. Above and below it, panels hold rows of circular medallions filled with rosettes and wheel patterns."
+        ],
+        meaning: "It shows how Egyptian stone carvers, heirs to thousands of years of tomb art, created a new visual language for a Christian Egypt.",
+        credit: { title: "Coptic Funerary Stela (EC519)", author: "TheEgyptCentre", url: "https://sketchfab.com/3d-models/c78ab1deff02492aac03c2182912ae96", license: "CC BY 4.0", note: "Compressed for the web." }
+      },
+      {
+        id: "mamluk-door",
+        name: "Mamluk door panel",
+        era: "Islamic",
+        period: "Mamluk, Cairo",
+        date: "14th century AD",
+        materialDetail: "Wood with ivory inlay",
+        origin: "Cairo, Egypt",
+        heldAt: "Minneapolis Institute of Art (USA), 83.79",
+        model: "assets/models/mamluk-door.glb",
+        image: "assets/images/mamluk-door.png",
+        page: "artifact-mamluk-door.html",
+        summary: "A door panel of wood and ivory, built from a geometric pattern of stars. It probably once stood in a decorated screen inside a Mamluk mosque in Cairo.",
+        story: [
+          "Mamluk Cairo was famous for its woodworkers, who made window grilles, cupboards, doors and furniture for homes, palaces and mosques. Panels like this most likely served as doors within the decorated wooden screens that divided spaces inside a mosque.",
+          "The design is built from three zones, each growing out of an eight-pointed star. Small polygons of inlaid ivory fill each star, and the pattern repeats from zone to zone. It measures about 165 by 65 cm."
+        ],
+        meaning: "Islamic craftsmen created whole worlds from geometry. The panel is rich in decoration, yet every piece follows a strict logic and order.",
+        credit: { title: "Door Panel, 14th century", author: "Minneapolis Institute of Art", url: "https://sketchfab.com/3d-models/cefd48a8a50b4fc39cbe69f3f63e5a37", license: "CC0 (public domain)", note: "Scaled to its real size and compressed for the web." }
+      }
+    ];
+  </script>
+
+  <script>
+    document.documentElement.classList.add("js");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function cardHTML(a) {
+      return `
+        <a class="card" href="${a.page}" data-era="${a.era}" data-reveal>
+          <div class="card__media"><img src="${a.image}" alt="${a.name}" loading="lazy" width="800" height="800"></div>
+          <div class="card__body">
+            <span class="tag" data-era="${a.era}">${a.era} Egypt</span>
+            <h3>${a.name}</h3>
+            <p class="card__meta"><span>${a.date}</span><span>${a.materialDetail}</span></p>
+          </div>
+        </a>`;
+    }
+
+    const nav = document.querySelector(".nav");
+    const burger = document.querySelector(".burger");
+    const menu = document.querySelector(".menu");
+
+    function setSolid() {
+      nav.classList.toggle("is-solid", scrollY > 20);
+    }
+    addEventListener("scroll", setSolid);
+    setSolid();
+
+    function toggleMenu(open) {
+      burger.setAttribute("aria-expanded", open);
+      menu.classList.toggle("is-open", open);
+      document.body.classList.toggle("is-locked", open);
+    }
+    burger.addEventListener("click", function () {
+      toggleMenu(burger.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) toggleMenu(false);
+    });
+
+    const revealer = new IntersectionObserver(function (entries) {
+      for (let i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add("is-in");
+          revealer.unobserve(entries[i].target);
+        }
+      }
+    }, { rootMargin: "0px 0px -10% 0px" });
+
+    function watchReveals() {
+      const items = document.querySelectorAll("[data-reveal]:not(.is-in)");
+      for (let i = 0; i < items.length; i++) {
+        revealer.observe(items[i]);
+      }
+    }
+
+    let lastFocus = null;
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      lastFocus = document.activeElement;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("is-locked");
+      modal.querySelector(".modal__close").focus();
+    }
+    function closeModal(modal) {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("is-locked");
+      if (lastFocus) lastFocus.focus();
+    }
+    document.addEventListener("click", function (e) {
+      const opener = e.target.closest("[data-modal]");
+      if (opener) openModal(opener.dataset.modal);
+      const modal = e.target.closest(".modal");
+      if (modal && (e.target === modal || e.target.closest(".modal__close"))) closeModal(modal);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      const openModals = document.querySelectorAll(".modal.is-open");
+      for (let i = 0; i < openModals.length; i++) {
+        closeModal(openModals[i]);
+      }
+      if (menu.classList.contains("is-open")) toggleMenu(false);
+    });
+
+    const questions = document.querySelectorAll(".faq__q");
+    for (let i = 0; i < questions.length; i++) {
+      questions[i].addEventListener("click", function () {
+        const open = questions[i].getAttribute("aria-expanded") === "true";
+        for (let j = 0; j < questions.length; j++) {
+          questions[j].setAttribute("aria-expanded", "false");
+        }
+        questions[i].setAttribute("aria-expanded", String(!open));
+      });
+    }
+
+    const signup = document.querySelector(".signup");
+    if (signup) {
+      signup.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const input = signup.querySelector("input");
+        const msg = signup.querySelector(".signup__msg");
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+        if (ok) {
+          msg.textContent = "Thank you. You're on the list for new objects and late openings.";
+          msg.className = "signup__msg is-ok";
+          input.value = "";
+        } else {
+          msg.textContent = "Please enter a valid email address, like name@example.com.";
+          msg.className = "signup__msg is-error";
+        }
+        input.setAttribute("aria-invalid", String(!ok));
+      });
+    }
+
+    const featured = document.querySelector("[data-featured]");
+    if (featured) {
+      let html = "";
+      for (let i = 0; i < ARTIFACTS.length; i++) {
+        html += cardHTML(ARTIFACTS[i]);
+      }
+      featured.innerHTML = html;
+    }
+
+    function sway(viewer) {
+      let pausedUntil = 0;
+      viewer.addEventListener("camera-change", function (e) {
+        if (e.detail.source === "user-interaction") pausedUntil = performance.now() + 4000;
+      });
+      function tick(now) {
+        if (viewer.dataset.sway === "on" && viewer.loaded && now > pausedUntil) {
+          const orbit = viewer.getCameraOrbit();
+          viewer.cameraOrbit = `${28 * Math.sin(now / 2600)}deg ${orbit.phi}rad ${orbit.radius}m`;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    if (!reduceMotion) {
+      const viewers = document.querySelectorAll("model-viewer[data-sway]");
+      for (let i = 0; i < viewers.length; i++) {
+        sway(viewers[i]);
+      }
+    }
+
+    watchReveals();
+  </script>
+
+  <script>
+    let index = 0;
+    for (let i = 0; i < ARTIFACTS.length; i++) {
+      if (ARTIFACTS[i].id === document.body.dataset.artifact) index = i;
+    }
+    const art = ARTIFACTS[index];
+    const viewer = document.querySelector("model-viewer");
+
+    document.title = `${art.name} · NMEC Virtual Gallery`;
+    document.querySelector(".object-hero .tag").textContent = `${art.era} Egypt`;
+    document.querySelector(".object-hero .tag").dataset.era = art.era;
+    document.querySelector(".object-hero h1").textContent = art.name;
+    document.querySelector("[data-date]").textContent = `${art.date} · ${art.period}`;
+    document.querySelector("[data-summary]").textContent = art.summary;
+
+    viewer.src = art.model;
+    viewer.poster = art.image;
+    viewer.alt = `3D model of ${art.name}`;
+
+    const facts = [
+      ["Era", `${art.era} Egypt`],
+      ["Period", art.period],
+      ["Date", art.date],
+      ["Material", art.materialDetail],
+      ["Found at", art.origin],
+      ["Held at", art.heldAt]
+    ];
+    let factsHTML = "";
+    for (let i = 0; i < facts.length; i++) {
+      factsHTML += `<div><dt>${facts[i][0]}</dt><dd>${facts[i][1]}</dd></div>`;
+    }
+    document.querySelector(".facts").innerHTML = factsHTML;
+
+    document.querySelector("[data-story]").textContent = art.story[0];
+    document.querySelector("[data-story-more]").textContent = art.story[1];
+    document.querySelector("[data-meaning]").textContent = art.meaning;
+
+    const c = art.credit;
+    document.querySelector("[data-credit]").innerHTML = `3D model: <a href="${c.url}" target="_blank" rel="noopener">“${c.title}”</a> by ${c.author}, licensed ${c.license}. ${c.note}`;
+
+    const film = document.querySelector("[data-film] video");
+    if (art.film) {
+      film.src = art.film.src;
+      film.poster = art.film.poster;
+      if (!reduceMotion) {
+        new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            film.play();
+          } else {
+            film.pause();
+          }
+        }, { threshold: 0.5 }).observe(film);
+      }
+    } else {
+      document.querySelector("[data-film]").remove();
+    }
+
+    const prev = ARTIFACTS[(index - 1 + ARTIFACTS.length) % ARTIFACTS.length];
+    const next = ARTIFACTS[(index + 1) % ARTIFACTS.length];
+    const links = [["Previous", prev], ["Next", next]];
+    let pagerHTML = "";
+    for (let i = 0; i < links.length; i++) {
+      const a = links[i][1];
+      pagerHTML += `
+        <a href="${a.page}" data-era="${a.era}">
+          <img src="${a.image}" alt="" loading="lazy" width="800" height="800">
+          <span><small>${links[i][0]} object</small><strong>${a.name}</strong></span>
+        </a>`;
+    }
+    document.querySelector(".pager").innerHTML = pagerHTML;
+
+    document.querySelector("[data-rotate]").addEventListener("click", function (e) {
+      const on = viewer.dataset.sway !== "on";
+      viewer.dataset.sway = on ? "on" : "off";
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+    });
+    document.querySelector("[data-reset]").addEventListener("click", function () {
+      viewer.cameraOrbit = "0deg 78deg 105%";
+      viewer.cameraTarget = "auto auto auto";
+    });
+
+    const details = document.querySelector(".details");
+    details.querySelector("button").addEventListener("click", function (e) {
+      const open = details.classList.toggle("is-open");
+      e.currentTarget.setAttribute("aria-expanded", String(open));
+      if (open) {
+        e.currentTarget.textContent = "Show less";
+      } else {
+        e.currentTarget.textContent = "Read the full story";
+      }
+    });
+
+    watchReveals();
+  </script>
+</body>
+</html>
